@@ -3,7 +3,15 @@ class Solution {
         HashMap<String,Integer> hm=new HashMap<>();
         int ma=0;
         for(int i=0;i<messages.length;i++){
-            hm.put(senders[i],hm.getOrDefault(senders[i],0)+messages[i].split(" ").length);
+            int spaces = 0;
+            String msg = messages[i];
+            for (int j = 0; j < msg.length(); j++) {
+                   if (msg.charAt(j) == ' ') {
+                   spaces++;
+                 }
+            }
+        int wordCount = spaces + 1;
+        hm.put(senders[i], hm.getOrDefault(senders[i], 0) + wordCount);
         }
         String ans="";
         for(Map.Entry<String,Integer> entry: hm.entrySet()){
